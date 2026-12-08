@@ -1,0 +1,36 @@
+{
+  "name": "gmail-job-tracker",
+  "version": "1.0.0",
+  "description": "Local dashboard that reads Gmail (read-only) and uses AI to track job applications, interviews and follow-ups",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/",
+    "dev": "concurrently -k -n api,web -c blue,green \"node --watch server/index.js\" \"vite\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "server": "node server/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@google/genai": "^3.8.0",
+    "@googleapis/gmail": "^22.1.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "google-auth-library": "^11.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3",
+    "vite": "^8.4.2"
+  }
+}

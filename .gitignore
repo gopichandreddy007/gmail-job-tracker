@@ -1,0 +1,13 @@
+node_modules/
+client/dist/
+data/
+.env
+
+# local tooling, secrets and personal data
+.claude/
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.log
