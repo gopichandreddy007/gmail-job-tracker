@@ -4,7 +4,7 @@
   "description": "Local dashboard that reads Gmail (read-only) and uses AI to track job applications, interviews and follow-ups",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.js\"",
     "dev": "concurrently -k -n api,web -c blue,green \"node --watch server/index.js\" \"vite\"",
     "build": "vite build",
     "build:demo": "vite build --mode demo",
