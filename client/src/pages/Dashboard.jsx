@@ -2,7 +2,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import {
   Briefcase, Send, Eye, MessageSquareReply, CalendarCheck, PhoneCall, XCircle, Trophy, Hourglass, AlertTriangle,
 } from 'lucide-react';
-import { api } from '../api.js';
+import { api, DEMO } from '../api.js';
 import { useApp, useAsync, Loading, ErrorBox, Empty, StatusBadge, MeetingLink, fmtDateTime, fmtDate, relTime } from '../ui.jsx';
 import { EmailRow, AddButton } from '../components.jsx';
 
@@ -38,13 +38,13 @@ export default function Dashboard() {
         <AddButton />
       </div>
 
-      {!status?.connected && (
+      {!DEMO && !status?.connected && (
         <div className="banner">
           <div className="grow">{status?.authError ? <><b>Gmail sign-in expired.</b> Reconnect to keep syncing.</> : status?.googleConfigured ? <><b>Connect your Gmail</b> to start tracking applications automatically (read-only access).</> : <><b>Set up Gmail access</b> - paste your Google OAuth client in Settings (one-time, about 5 minutes).</>}</div>
           <Link className="btn primary" to="/settings">{status?.authError ? 'Reconnect' : status?.googleConfigured ? 'Connect Gmail' : 'Set up'}</Link>
         </div>
       )}
-      {status?.demo && <div className="banner warn"><div className="grow">You're viewing <b>demo data</b>. Remove it in Settings once your Gmail is connected.</div><Link className="btn" to="/settings">Settings</Link></div>}
+      {!DEMO && status?.demo && <div className="banner warn"><div className="grow">You're viewing <b>demo data</b>. Remove it in Settings once your Gmail is connected.</div><Link className="btn" to="/settings">Settings</Link></div>}
       {s.needs_review > 0 && (
         <div className="banner warn">
           <AlertTriangle size={18} />

@@ -181,6 +181,8 @@ label.field .input, label.field .select { font-weight: 400; color: var(--text); 
 
 .banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius); margin-bottom: 16px; background: var(--accent-soft); color: var(--text); flex-wrap: wrap; }
 .banner.warn { background: var(--warn-bg); }
+.demo-banner { margin: 16px 28px 0; }
+@media (max-width: 900px) { .demo-banner { margin: 12px 14px 0; } }
 .banner .grow { flex: 1; min-width: 200px; }
 
 /* ---------- drawer & modal ---------- */

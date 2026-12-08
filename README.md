@@ -2,6 +2,8 @@
 
 A local, single-user dashboard that reads your Gmail (read-only), uses AI (Gemini or Claude) to classify job-search emails, groups them into application records, and shows stats, interviews, important emails, follow-ups, analytics and an AI assistant.
 
+**[Live demo →](https://gopichandreddy007.github.io/gmail-job-tracker/)** (runs in your browser on made-up sample data; read-only, no Gmail connection)
+
 ![Dashboard](docs/screenshots/dashboard.png)
 
 <details>

@@ -7,6 +7,8 @@
     "test": "node --test test/",
     "dev": "concurrently -k -n api,web -c blue,green \"node --watch server/index.js\" \"vite\"",
     "build": "vite build",
+    "build:demo": "vite build --mode demo",
+    "capture:demo": "node scripts/capture-demo.mjs http://127.0.0.1:3096",
     "start": "node server/index.js",
     "server": "node server/index.js"
   },

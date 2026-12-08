@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Mail, ShieldCheck, Sparkles, Database, RefreshCw } from 'lucide-react';
-import { api } from '../api.js';
+import { api, DEMO, DEMO_MESSAGE } from '../api.js';
 import { useApp, relTime } from '../ui.jsx';
 
 export default function Settings() {
@@ -52,7 +52,7 @@ export default function Settings() {
           ) : (
             <>
               <div className="muted">Connect with Google to let the tracker read job-related emails.</div>
-              <a className="btn primary" href="/auth/google" style={{ justifySelf: 'start' }}><Mail size={15} /> {status.authError ? 'Reconnect Gmail' : 'Connect Gmail'}</a>
+              <a className="btn primary" href={DEMO ? undefined : '/auth/google'} onClick={DEMO ? () => alert(DEMO_MESSAGE) : undefined} style={{ justifySelf: 'start' }}><Mail size={15} /> {status.authError ? 'Reconnect Gmail' : 'Connect Gmail'}</a>
               {!status.googleFromEnv && <details><summary className="faint" style={{ cursor: 'pointer' }}>Change Google OAuth client ({status.googleClientId})</summary><GoogleSetup status={status} onSaved={refresh} notify={notify} /></details>}
             </>
           )}

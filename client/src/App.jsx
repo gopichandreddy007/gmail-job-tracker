@@ -4,7 +4,7 @@ import {
   LayoutDashboard, Briefcase, CalendarClock, XCircle, MessageSquareReply, Bell, Clock, BarChart3, Settings as Cog,
   RefreshCw, Moon, Sun, Menu, Mail,
 } from 'lucide-react';
-import { api } from './api.js';
+import { api, DEMO } from './api.js';
 import { AppCtx, relTime } from './ui.jsx';
 import { ApplicationDrawer, EmailDrawer, ApplicationForm } from './components.jsx';
 import Assistant from './Assistant.jsx';
@@ -47,6 +47,13 @@ export default function App() {
 
   const refresh = useCallback(() => setVersion((v) => v + 1), []);
   const notify = useCallback((msg) => { setToast(msg); setTimeout(() => setToast(null), 2600); }, []);
+
+  // Any button action whose request fails (or is blocked in the demo) shows its error instead of failing silently.
+  useEffect(() => {
+    const onReject = (e) => { if (e.reason?.message) { notify(e.reason.message); e.preventDefault(); } };
+    window.addEventListener('unhandledrejection', onReject);
+    return () => window.removeEventListener('unhandledrejection', onReject);
+  }, [notify]);
 
   const loadStatus = useCallback(() => api.status().then(setStatus).catch(() => {}), []);
   useEffect(() => { loadStatus(); }, [loadStatus, version]);
@@ -108,10 +115,12 @@ export default function App() {
             ))}
           </nav>
           <div className="sidebar-foot">
-            {status?.connected
+            {DEMO
+              ? <a className="btn sm primary" href="https://github.com/gopichandreddy007/gmail-job-tracker" target="_blank" rel="noopener">Get the code</a>
+              : status?.connected
               ? <div className="faint" style={{ display: 'flex', gap: 6, alignItems: 'center' }}><Mail size={13} /> {status.email}</div>
               : <NavLink to="/settings" className="btn sm primary">Connect Gmail</NavLink>}
-            <div className="faint">AI: {status?.ai?.available === false ? 'off - keyword rules' : status?.ai?.error ? 'error - see Settings' : `${status?.ai?.provider === 'gemini' ? 'Gemini' : 'Claude'} · ${status?.ai?.model}`}</div>
+            <div className="faint">AI: {DEMO ? 'demo - sample answers' : status?.ai?.available === false ? 'off - keyword rules' : status?.ai?.error ? 'error - see Settings' : `${status?.ai?.provider === 'gemini' ? 'Gemini' : 'Claude'} · ${status?.ai?.model}`}</div>
           </div>
         </aside>
         {navOpen && <div className="overlay" style={{ zIndex: 45 }} onClick={() => setNavOpen(false)} />}
@@ -121,7 +130,7 @@ export default function App() {
             <button className="btn icon ghost menu-btn" onClick={() => setNavOpen(true)} aria-label="Open navigation"><Menu size={20} /></button>
             <div className="faint hide-sm">
               {syncing ? `Syncing… ${status.sync.phase} ${status.sync.total ? `${status.sync.done}/${status.sync.total}` : ''}`
-                : status?.lastSyncAt ? `Last synced ${relTime(status.lastSyncAt)}` : status?.connected ? 'Not synced yet' : 'Gmail not connected'}
+                : DEMO ? 'Demo data' : status?.lastSyncAt ? `Last synced ${relTime(status.lastSyncAt)}` : status?.connected ? 'Not synced yet' : 'Gmail not connected'}
             </div>
             <div className="spacer" />
             <button className="btn" onClick={sync} disabled={!status?.connected || syncing} title={status?.connected ? 'Fetch new emails now' : 'Connect Gmail in Settings'}>
@@ -130,6 +139,12 @@ export default function App() {
             <button className="btn icon" onClick={toggleTheme} aria-label="Toggle dark mode">{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
           </header>
 
+          {DEMO && (
+            <div className="banner demo-banner">
+              <div className="grow"><b>Live demo</b> with made-up sample data. Editing is turned off and nothing connects to Gmail. To track your own inbox, run it locally.</div>
+              <a className="btn sm" href="https://github.com/gopichandreddy007/gmail-job-tracker" target="_blank" rel="noopener">View on GitHub</a>
+            </div>
+          )}
           <main className="content">
             <Suspense fallback={<Loading />}>
             <Routes>

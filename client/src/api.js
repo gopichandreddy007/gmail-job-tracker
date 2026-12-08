@@ -1,4 +1,8 @@
+export const DEMO = import.meta.env.VITE_DEMO === true;
+export const DEMO_MESSAGE = 'This live demo is read-only sample data. Run it locally to connect your own Gmail.';
+
 async function req(method, url, body) {
+  if (DEMO) return (await import('./demo/mock.js')).demoRequest(method, url, body);
   const res = await fetch(url, {
     method,
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
